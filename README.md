@@ -1,4 +1,4 @@
-# ☀️🚁 SolarClean-MAS — Drones nettoyeurs de panneaux solaires
+# ☀️ SolarClean-MAS — Drones nettoyeurs de panneaux solaires
 
 **Système multi-agent (JADE) + IA agentique (LLM, outils, RAG)** · Mini-projet TP3 – IAD · Institut Supérieur d'Informatique · A.U. 2026/2027
 
@@ -15,7 +15,7 @@ par des **agents LLM** qui raisonnent, utilisent des outils et consultent des ma
 l'abri par le superviseur IA. Puis ferme en terrasses en montagne.*
 ▶️ Vidéo en meilleure qualité : [`docs/media/demo-SolarClean-MAS.mp4`](docs/media/demo-SolarClean-MAS.mp4)
 
-> 💡 Pour avoir un **lecteur vidéo intégré** dans la page GitHub : ouvrez le README en modification sur github.com,
+> Pour avoir un **lecteur vidéo intégré** dans la page GitHub : ouvrez le README en modification sur github.com,
 > **glissez-déposez** le fichier `.mp4` dans l'éditeur, puis enregistrez. GitHub crée alors un lecteur vidéo à la place du lien.
 
 | Centrale à tour (CSP) | Montagne en terrasses (Chine) |
@@ -24,7 +24,7 @@ l'abri par le superviseur IA. Puis ferme en terrasses en montagne.*
 
 ---
 
-## 🚀 Ouvrir le projet (à faire à chaque fois)
+## Ouvrir le projet (à faire à chaque fois)
 
 **Prérequis (une seule fois)** : Java **11 ou plus récent** (JDK 17 ou 21 conseillé, par exemple Eclipse Temurin). Vérifiez
 avec `java -version`. JADE est **déjà inclus** dans `lib/jade.jar`.
@@ -43,9 +43,9 @@ Pour arrêter : **Ctrl + C**. Si le port 1099 est déjà utilisé, une ancienne 
 **Sans Java** : double-cliquez sur [`docs/SolarClean-3D-replay.html`](docs/SolarClean-3D-replay.html). C'est la vue 3D
 avec 6 simulations enregistrées.
 
-📘 **Guide complet et détaillé** : [`Guide_detaille_SolarClean-MAS.docx`](Guide_detaille_SolarClean-MAS.docx), qui
+ **Guide complet et détaillé** : [`Guide_detaille_SolarClean-MAS.docx`](Guide_detaille_SolarClean-MAS.docx), qui
 explique tout le travail, chaque agent, chaque fichier et la préparation de la soutenance.
-📄 **Rapport de synthèse** : [`Rapport_SolarClean-MAS.pdf`](Rapport_SolarClean-MAS.pdf).
+**Rapport de synthèse** : [`Rapport_SolarClean-MAS.pdf`](Rapport_SolarClean-MAS.pdf).
 
 ### Autres modes de lancement
 
@@ -69,7 +69,7 @@ Options principales :
 
 ---
 
-## 🧠 Ce que le projet démontre (sujet du TP)
+## Ce que le projet démontre (sujet du TP)
 
 | Notion du TP | Mise en œuvre |
 |---|---|
@@ -87,7 +87,7 @@ Options principales :
 - Les agents IA réduisent de **94 %** l'exposition des drones aux tempêtes et suppriment le gaspillage d'eau.
 - L'architecture **décentralisée** obtient la meilleure production moyenne (**75,6 %**).
 
-## 🏗️ Architecture
+## Architecture
 
 ![Architecture du SMA](docs/figures/architecture.png)
 
@@ -103,7 +103,7 @@ Options principales :
 | `ZoneManagerAgent` ×4 | **Chefs de zone LLM** (architecture décentralisée) : vote et négociation |
 | `MonitorAgent` / `Viewer3DAgent` | Interfaces Swing et 3D (Three.js), chat avec le superviseur |
 
-## 🤖 Utiliser un vrai LLM
+##  Utiliser un vrai LLM
 
 Sans configuration, le superviseur utilise un **raisonneur simulé** (mode `MOCK`, sans clé, reproductible). Pour un vrai
 LLM, définissez 3 variables **dans la même fenêtre** que celle où vous lancez le projet :
@@ -146,7 +146,7 @@ $env:LLM_API_KEY=""
   Pour moins d'appels, ajoutez `--supervisor-period 60` et préférez l'architecture centralisée.
 - Ne mettez **jamais** votre clé dans un fichier du projet ni sur GitHub.
 
-## 🗂️ Structure
+##  Structure
 
 ```
 SolarClean-MAS/
@@ -171,7 +171,7 @@ SolarClean-MAS/
 └── Rapport_SolarClean-MAS.docx / .pdf    rapport de synthèse
 ```
 
-## 📜 Licences
+## Licences
 
 - Code du projet : usage pédagogique.
 - JADE : LGPL v2.1 (`lib/JADE-LICENSE-LGPL.txt`).
