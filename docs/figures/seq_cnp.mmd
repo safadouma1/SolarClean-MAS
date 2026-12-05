@@ -1,0 +1,24 @@
+sequenceDiagram
+    autonumber
+    participant E as Environnement
+    participant S as Capteur NO
+    participant C as Coordinateur
+    participant D1 as drone1
+    participant D2 as drone2
+    participant D3 as drone3
+    E->>S: INFORM (instantané : salissure NO-4 = 0,38)
+    S->>C: REQUEST nettoyer NO-4 (FIPA-Request)
+    C-->>S: AGREE
+    C->>D1: CFP tâche NO-4
+    C->>D2: CFP tâche NO-4
+    C->>D3: CFP tâche NO-4
+    D1-->>C: PROPOSE coût = 14 ticks
+    D2-->>C: PROPOSE coût = 31 ticks (passage station)
+    D3-->>C: REFUSE (file pleine)
+    C->>D1: ACCEPT-PROPOSAL
+    C->>D2: REJECT-PROPOSAL
+    D1-->>C: INFORM (tâche ajoutée à la file)
+    C->>E: INFORM ack tick (barrière)
+    Note over D1: vol A* puis nettoyage
+    D1->>C: INFORM tâche terminée
+    C->>S: INFORM NO-4 propre (fin FIPA-Request)

@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    participant W as Météo
+    participant SUP as Superviseur (LLM)
+    participant L as LLM
+    participant KB as Manuels (RAG)
+    participant C as Coordinateur
+    participant D as Drones
+    W->>SUP: INFORM prévision SANDSTORM à t=526 (45 ticks)
+    Note over SUP: cycle périodique (thread dédié)
+    SUP->>L: prompt système + contexte RAG + outils
+    L-->>SUP: tool_calls : get_weather_forecast, get_farm_status, get_pending_tasks
+    SUP-->>L: résultats JSON des outils
+    L-->>SUP: tool_calls : search_maintenance_manual, ground_fleet(until=571)
+    SUP->>KB: recherche "désert SANDSTORM procédure"
+    SUP->>D: REQUEST hold until 571 (+ recharge si batterie < 80 %)
+    SUP->>C: REQUEST pause-allocation until 571
+    D-->>SUP: AGREE
+    C-->>SUP: INFORM fait
+    SUP-->>L: résultats des actions
+    L-->>SUP: réponse finale (justification)
+    Note over SUP,D: après la tempête : prioritize_zone(zone la plus sale), seuil 0,30

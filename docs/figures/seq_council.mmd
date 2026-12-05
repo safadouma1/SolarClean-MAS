@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+    participant NO as Chef NO (LLM)
+    participant NE as Chef NE (LLM)
+    participant SO as Chef SO (LLM)
+    participant SE as Chef SE (LLM)
+    participant D as Drones + Coordinateur
+    Note over NO,SE: Aléa imminent (tempête à t=127) — chacun raisonne avec son LLM
+    SO->>NO: INFORM vote_ground(until=172)
+    SO->>NE: INFORM vote_ground(until=172)
+    SE->>NE: INFORM vote_ground(until=172)
+    NO->>NE: INFORM vote_ground(until=172)
+    Note over NE: 3 votes / 4 = majorité. NE est le meneur désigné (plus petit nom des votants)
+    NE->>D: REQUEST hold until 172 / pause-allocation
+    NE->>NO: INFORM décision (flotte à l'abri)
+    Note over NO,SE: Après la tempête : chacun évalue le besoin de SA zone
+    NO->>NE: PROPOSE priorité NO (besoin 30,2 kW, argument)
+    NO->>SO: PROPOSE priorité NO
+    NO->>SE: PROPOSE priorité NO
+    NE-->>NO: ACCEPT (mon besoin 28,9 < 30,2)
+    SO-->>NO: ACCEPT (29,5 < 30,2)
+    SE-->>NO: ACCEPT (26,6 < 30,2)
+    NO->>D: REQUEST prioritize-zone NO (40 ticks)
+    NO->>NE: INFORM décision (priorité NO)
+    Note over SO: Les revendications concurrentes de NE, SO, SE sont rejetées par NO (besoin plus fort)

@@ -1,0 +1,31 @@
+digraph G {
+  rankdir=TB; nodesep=0.6; ranksep=0.75; fontname="Helvetica";
+  node [fontname="Helvetica", fontsize=12, shape=box, style="rounded,filled", margin="0.2,0.1"];
+  edge [fontname="Helvetica-Bold", fontsize=12, color="#444444"];
+  { rank=same; mon [label="MonitorAgent\nInterface Swing + chat", fillcolor="#DCE9F6"];
+    sup [label="SupervisorAgent\nLLM · outils · RAG", fillcolor="#E8DDF3"];
+    weather [label="WeatherAgent\nPrévisions", fillcolor="#DCE9F6"];
+    viewer [label="Viewer3DAgent\nInterface 3D web (Three.js)", fillcolor="#DCE9F6"]; }
+  { rank=same; sens [label="ZoneSensorAgent ×4\nNO · NE · SO · SE", fillcolor="#DDF0E3"];
+    coord [label="CoordinatorAgent\nContract Net", fillcolor="#DCE9F6"];
+    kb [label="Manuels\n(RAG)", shape=cylinder, fillcolor="#F3EEF8"]; }
+  { rank=same; dock [label="DockStationAgent ×2\nRecharge + eau", fillcolor="#DDF0E3"];
+    drones [label="DroneAgent ×N\nRéactif + délibératif + social", fillcolor="#DDF0E3"]; }
+  env [label="EnvironmentAgent\nHorloge · physique · trafic aérien · interblocages", fillcolor="#FBE7CF"];
+
+  mon -> sup [xlabel=" 1 "];
+  sup -> kb [style=dashed, xlabel=" 2 "];
+  weather -> sup [xlabel=" 3 "];
+  sens -> coord [xlabel=" 4 "];
+  coord -> drones [dir=both, xlabel=" 5 "];
+  sup -> coord [xlabel=" 6 "];
+  sup -> drones [xlabel=" 7 "];
+  drones -> dock [dir=both, xlabel=" 8 "];
+  drones -> drones [xlabel=" 9 "];
+  env -> drones [dir=both, xlabel=" 10 "];
+  env -> sens [xlabel=" 11 "];
+  weather -> env [xlabel=" 12 "];
+  coord -> env [style=dotted, xlabel=" 13 "];
+  mon -> env [style=dotted, xlabel=" 14 "];
+  env -> viewer [style=dashed, xlabel=" 15 "];
+}

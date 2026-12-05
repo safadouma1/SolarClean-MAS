@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    participant A as drone2 (prio 40)
+    participant E as Environnement
+    participant B as drone4 (prio 95, station attribuée)
+    Note over A,B: couloir d'une case : face-à-face
+    A->>E: REQUEST move (7,4)
+    B->>E: REQUEST move (8,4)
+    E-->>A: REFUSE blockedBy = drone4
+    E-->>B: REFUSE blockedBy = drone2
+    Note over E: graphe d'attente : cycle drone2 ↔ drone4 = INTERBLOCAGE
+    A->>E: REQUEST move (7,4)
+    E-->>A: REFUSE blockedBy = drone4 (2e refus)
+    A->>B: PROPOSE négociation {priorité 40, chemin}
+    Note over B: 95 > 40 : je garde le passage
+    B-->>A: REJECT-PROPOSAL {priorité 95, chemin}
+    Note over A: cède : s'écarte hors du chemin de drone4 (BFS)
+    A->>E: REQUEST move (7,3)… pas de côté
+    E-->>A: INFORM ok
+    B->>E: REQUEST move (8,4)
+    E-->>B: INFORM ok (interblocage résolu)

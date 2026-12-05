@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SolarClean-MAS — Vue 3D</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{ "imports": { "three": "./lib/three.module.min.js", "three/addons/": "./lib/" } }
+</script>
+</head>
+<body>
+<div id="scene"></div>
+
+<div id="loader" class="overlay hidden">
+  <div class="panel loader-card">
+    <h1>SolarClean-MAS · Vue 3D</h1>
+    <p>Aucune simulation en direct détectée.</p>
+    <p>Pour la vue <b>en direct</b>, lancez <code>./run3d.sh</code> puis ouvrez <code>http://localhost:8090</code>.</p>
+    <p>Ou chargez un <b>replay</b> enregistré (fichier <code>.json</code> du dossier <code>results/replays</code>) :</p>
+    <label class="btn primary">Choisir un replay…<input id="replayFile" type="file" accept=".json" hidden></label>
+  </div>
+</div>
+
+<header class="panel" id="titleCard">
+  <div class="brand">SolarClean-MAS <span class="muted">· drones nettoyeurs · JADE + IA agentique</span></div>
+  <div id="envLabel" class="env">—</div>
+  <div id="envDesc" class="muted small"></div>
+  <div class="progress"><div id="tickBar"></div></div>
+  <div class="row small">
+    <span id="tickLbl">t = 0</span>
+    <span id="clockLbl" class="muted"></span>
+    <span id="modeLbl" class="chip">EN DIRECT</span>
+  </div>
+  <div class="row small"><span>Météo :</span><span id="weatherChip" class="chip">Ciel clair</span></div>
+  <div id="forecastLbl" class="muted small"></div>
+</header>
+
+<section class="panel" id="kpiCard">
+  <div class="kpis">
+    <div><div class="k" id="kPower">–</div><div class="l">puissance</div></div>
+    <div><div class="k" id="kEnergy">–</div><div class="l">du potentiel</div></div>
+    <div><div class="k" id="kEff">–</div><div class="l">rendement moyen</div></div>
+    <div><div class="k" id="kClean">–</div><div class="l">nettoyages</div></div>
+    <div><div class="k" id="kDead">–</div><div class="l">interblocages</div></div>
+    <div><div class="k" id="kFail">–</div><div class="l">pannes</div></div>
+  </div>
+  <div id="storageBox" class="hidden">
+    <div class="small">Cuve de sels fondus (stockage CSP)</div>
+    <div class="gauge"><div id="storageBar"></div></div>
+  </div>
+  <div class="small muted" id="kMsg"></div>
+</section>
+
+<section class="panel" id="droneCard">
+  <div class="title">Flotte</div>
+  <div id="droneList"></div>
+  <div class="legend small" id="legend"></div>
+</section>
+
+<section class="panel" id="logCard">
+  <div class="tabs">
+    <button data-tab="sup" class="tab active">Superviseur IA</button>
+    <button data-tab="log" class="tab">Journal des agents</button>
+    <button data-tab="chat" class="tab" id="chatTabBtn">Chat</button>
+  </div>
+  <div id="tab-sup" class="tabbody"></div>
+  <div id="tab-log" class="tabbody hidden mono"></div>
+  <div id="tab-chat" class="tabbody hidden">
+    <div id="chatList"></div>
+    <form id="chatForm"><input id="chatInput" placeholder="Ex. : Quelle météo est prévue ?" autocomplete="off"><button class="btn primary">Envoyer</button></form>
+  </div>
+</section>
+
+<footer class="panel" id="controls">
+  <div id="liveCtl" class="row">
+    <button class="btn" id="btnPause">⏸ Pause</button>
+    <button class="btn" id="btnResume">▶ Reprendre</button>
+    <span class="small">Vitesse</span>
+    <input type="range" id="liveSpeed" min="40" max="600" value="150">
+  </div>
+  <div id="replayCtl" class="row hidden">
+    <button class="btn" id="btnPlay">⏸</button>
+    <input type="range" id="scrub" min="0" max="1" value="0" step="1">
+    <select id="rSpeed"><option value="0.5">×0,5</option><option value="1">×1</option><option value="2" selected>×2</option><option value="4">×4</option><option value="8">×8</option></select>
+  </div>
+  <div class="row">
+    <span class="small muted">Caméra</span>
+    <button class="btn" id="camOverview">Vue d'ensemble</button>
+    <button class="btn" id="camTop">Dessus</button>
+    <select id="camFollow"><option value="">Suivre un drone…</option></select>
+  </div>
+</footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

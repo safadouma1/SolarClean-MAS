@@ -1,0 +1,10 @@
+# compilation
+build/
+*.class
+# fichiers générés par JADE
+APDescription.txt
+MTPs-*.txt
+# résultats intermédiaires
+results/runs/
+# secrets
+.env
